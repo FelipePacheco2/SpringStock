@@ -13,13 +13,50 @@ spring:
     username: root
     password: 123
   flyway:
-    enabled: false # Garante que o Flyway está ativo
+    enabled: true # Garante que o Flyway está ativo
     baseline-on-migrate: true # Cria jsons tabela de histórico se ela não existir (evita erros na primeira execução)
+    baseline-version: 1
   jpa:
     hibernate:
-      ddl-auto: update # se for a primeira vez mude para create e certifique que o bd esteja criado
-    show-sql: true # Mostra no console o SQL que o Java está fazendo
+      ddl-auto: validate # se for a primeira vez mude para create e certifique que o bd esteja criado
+    show-sql: true
     properties:
       hibernate:
         format_sql: true
         highlight_sql: true
+
+#      caso tenho tenha problemas siga os passos abaixo.
+#      não esqueça de configurar o data source
+#
+#     Passo 1: Gerar o banco pelo Hibernate
+#        spring:
+#          jpa:
+#            hibernate:
+#              ddl-auto: create
+#          flyway:
+#            enabled: false
+
+#      Passo 2: Passar o controle para o Flyway
+#
+#      spring:
+#        jpa:
+#          hibernate:
+#            ddl-auto: validate # Apenas valida, não mexe mais na estrutura
+#        flyway:
+#          enabled: true
+#          baseline-on-migrate: true # Marca o banco atual como "versão 1" (base)
+#          baseline-version: 1
+
+#      ao fim seu codigo deve esta como abaixo.
+#
+#      flyway:
+#        enabled: true
+#        baseline-on-migrate: true
+#        baseline-version: 1
+#        jpa:
+#          hibernate:
+#            ddl-auto: validate
+#          show-sql: true
+#          properties:
+#            hibernate:
+#              format_sql: true

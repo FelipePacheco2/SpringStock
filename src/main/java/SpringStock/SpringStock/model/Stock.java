@@ -2,7 +2,7 @@ package SpringStock.SpringStock.model;
 
 import jakarta.persistence.*;
 import lombok.*;
-import SpringStock.SpringStock.model.Produto.Product;
+import SpringStock.SpringStock.model.Product.Product;
 
 import java.math.BigDecimal;
 import java.util.UUID;

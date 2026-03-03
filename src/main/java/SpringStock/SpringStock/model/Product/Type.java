@@ -1,4 +1,4 @@
-package SpringStock.SpringStock.model.Produto;
+package SpringStock.SpringStock.model.Product;
 
 import jakarta.persistence.*;
 import lombok.*;

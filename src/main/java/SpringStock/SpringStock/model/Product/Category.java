@@ -1,4 +1,4 @@
-package SpringStock.SpringStock.model.Produto;
+package SpringStock.SpringStock.model.Product;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -11,7 +11,7 @@ import java.util.UUID;
 @EqualsAndHashCode
 @NoArgsConstructor @AllArgsConstructor
 public class Category {
-    @Id @GeneratedValue
+    @Id @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
     @Column(name="name", nullable = false, unique = true, length = 20)
